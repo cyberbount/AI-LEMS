@@ -46,6 +46,32 @@ else
     log "Model $MODEL da pull xong"
 fi
 
+# ── 2.5. Kiem tra & khoi dong MySQL (neu cau hinh dung MySQL) ───
+if grep -q "3307" "$PROJECT_DIR/.env" 2>/dev/null || grep -q "mysql+pymysql" "$PROJECT_DIR/.env" 2>/dev/null; then
+    if ss -tlnp 2>/dev/null | grep -q ':3307 '; then
+        log "MySQL container dang chay tren port 3307"
+    else
+        warn "MySQL chua chay tren port 3307. Dang khoi dong container lab_mysql..."
+        if command -v docker >/dev/null 2>&1; then
+            if docker ps -a --format '{{.Names}}' | grep -q "^lab_mysql$"; then
+                docker start lab_mysql >/dev/null 2>&1 || true
+            else
+                docker compose -f "$PROJECT_DIR/docker-compose.yml" up -d mysql >/dev/null 2>&1 || true
+            fi
+            for i in $(seq 1 15); do
+                if ss -tlnp 2>/dev/null | grep -q ':3307 '; then
+                    log "MySQL container da san sang tren port 3307"
+                    break
+                fi
+                sleep 1
+            done
+        fi
+        if ! ss -tlnp 2>/dev/null | grep -q ':3307 '; then
+            warn "Chua the ket noi port 3307. Backend co the bi loi neu can MySQL."
+        fi
+    fi
+fi
+
 # ── 3. FastAPI backend ──────────────────────────────────────────
 # Kiem tra /health chu khong phai chi port: process zombie co the van giu
 # port 8000 ma khong phuc vu request — neu chi nhin port se bo khoi dong.
