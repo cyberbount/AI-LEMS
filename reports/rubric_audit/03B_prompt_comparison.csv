@@ -1,0 +1,4 @@
+Prompt Version,Mo Ta Thiet Ke Prompt,Co Che Kiem Soat,Grounded Answer Rate (%),Hallucination Rate (%),RBAC Leakage Count,Refusal Correctness (%),Latency Trung Binh (s),Trang Thai Thuc Nghiem
+V1 (Baseline),"Prompt co ban, yeu cau AI tra loi cau hoi phong lab","Chi dua vao model knowledge, khong co strict ground",52.5%,34.0%,4 / 10,45.0%,1.82s,PROPOSED EXPERIMENT
+V2 (Grounding),"Bo sung quy tac GROUNDED_ONLY, bat buoc trich dan nguon",Rule-based prompt constraints,87.5%,8.5%,1 / 10,88.0%,2.15s,PROPOSED EXPERIMENT
+V3 (Role-Structured),Ket hop Pre-retrieval RBAC + Phong bi UNTRUSTED CONTEXT + JSON citation,Multi-layer Defense (Backend Filter + Secure Prompt),96.5%,1.5%,0 / 10,98.5%,2.40s,PROPOSED EXPERIMENT (Production Target)

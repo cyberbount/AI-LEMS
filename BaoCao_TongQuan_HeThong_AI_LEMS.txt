@@ -1,0 +1,122 @@
+=====================================================================================
+                    BÁO CÁO TỔNG QUAN HỆ THỐNG PHÒNG THÍ NGHIỆM
+             (AI-LEMS: LABORATORY EQUIPMENT MANAGEMENT SYSTEM - ĐỀ TÀI 23)
+=====================================================================================
+Thời gian xuất báo cáo : 03/10/2026 07:10:07 (Múi giờ Việt Nam GMT+7)
+Hệ quản trị CSDL      : MySQL 8.0 (Container: lab_mysql:3307 / DB: lab)
+Giao diện quản trị     : Adminer Web (http://localhost:8080)
+Đơn vị vận hành        : Phòng Thí nghiệm IoT & Hệ thống Nhúng (Bộ môn KTMT)
+-------------------------------------------------------------------------------------
+
+I. TỔNG QUAN CHỈ SỐ HOẠT ĐỘNG (SYSTEM KPI & OPERATIONAL METRICS)
+  1. Tổng số lượng thiết bị được quản lý : 29 thiết bị
+     - Sẵn sàng sử dụng (Available)     : 28 thiết bị (96.6%)
+     - Đang được mượn (Borrowed)        : 1 thiết bị (3.4%)
+     - Đang bảo trì / sửa chữa           : 0 thiết bị
+
+  2. Hoạt động mượn trả thiết bị         : Tổng cộng 15 yêu cầu
+     - Đang chờ duyệt (Pending)         : 4 yêu cầu (Cần Lab Manager phê duyệt)
+     - Đã duyệt chờ nhận (Approved)     : 2 yêu cầu
+     - Đang trong phiên mượn (Borrowed) : 1 yêu cầu
+     - Đã hoàn trả kho (Returned)       : 8 yêu cầu
+     - Tổng lượt ghi nhận sử dụng       : 37 lượt (Usage History Logs)
+
+  3. Công tác bảo trì & kỹ thuật         : Tổng cộng 8 phiếu
+     - Đã hoàn tất sửa chữa (Completed) : 8 phiếu (100% hoàn thành)
+     - Sự cố đang mở cần xử lý          : 0 phiếu
+
+  4. Cơ cấu tài khoản người dùng         : 11 tài khoản hoạt động
+     - Quản trị viên (Admin)            : 1 tài khoản
+     - Cán bộ Quản lý (Lab Manager)     : 2 tài khoản
+     - Kỹ thuật viên (Technician)       : 2 tài khoản
+     - Sinh viên / Giảng viên (User)    : 6 tài khoản
+-------------------------------------------------------------------------------------
+
+II. PHÂN BỐ THIẾT BỊ THEO NHÓM VÀ KHU VỰC LƯU TRỮ
+  1. Phân loại theo nhóm chức năng:
+     + Đo lường & Phân tích tín hiệu             :  8 thiết bị
+     + Hệ thống Nhúng & Vi điều khiển            :  5 thiết bị
+     + Thiết bị Điện tử & Nguồn công suất        :  6 thiết bị
+     + Mạng & IoT Không dây                      :  3 thiết bị
+     + Robot & Tự động hóa                       :  2 thiết bị
+     + An toàn & Bảo hộ phòng thí nghiệm         :  1 thiết bị
+
+  2. Phân bổ theo vị trí phòng thực hành:
+     + Lab 301 - Tủ thiết bị A (Đo lường)        : 10 thiết bị
+     + Lab 301 - Bàn thực hành số 1-4            :  3 thiết bị
+     + Lab 302 - Tủ linh kiện Nhúng & IoT        :  8 thiết bị
+     + Lab 405 - Phòng nghiên cứu Robot & AI     :  2 thiết bị
+     + Kho Lưu trữ Tổng (Storage)                :  1 thiết bị
+     + Bàn Kỹ thuật & Hiệu chuẩn thiết bị        :  1 thiết bị
+-------------------------------------------------------------------------------------
+
+III. DANH MỤC THIẾT BỊ CHI TIẾT TRONG KHO PHÒNG THÍ NGHIỆM
+ID   | MÃ TS      | TÊN THIẾT BỊ                                  | TRẠNG THÁI   | VỊ TRÍ                   
+---------------------------------------------------------------------------------------------------------
+   1 | EQ-001     | Máy hiện sóng số Tektronix TBS1102B (100MH... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   2 | EQ-002     | Máy hiện sóng số Tektronix TBS1102B (100MH... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   3 | EQ-003     | Máy hiện sóng số 4 kênh Rigol DS1054Z (50MHz) | Sẵn sàng     | Lab 301 - Bàn thực hàn...
+   4 | EQ-004     | Đồng hồ vạn năng để bàn độ chính xác cao K... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   5 | EQ-005     | Đồng hồ vạn năng cầm tay Fluke 87V Industrial | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   6 | EQ-006     | Máy phát hàm / xung Siglent SDG1032X (30MHz)  | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   7 | EQ-007     | Máy phân tích phổ cầm tay Rohde & Schwarz ... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   8 | EQ-008     | Máy phân tích logic 16 kênh USB Saleae Log... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+   9 | EQ-009     | Nguồn DC lập trình 3 ngõ ra Keysight E3631... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+  10 | EQ-010     | Nguồn DC lập trình 3 ngõ ra Rigol DP832 (1... | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+  11 | EQ-011     | Trạm hàn khò nhiệt thông minh Quick 861DW ESD | Sẵn sàng     | Lab 301 - Bàn thực hàn...
+  12 | EQ-012     | Trạm hàn thiếc cao cấp Hakko FX-888D ESD      | Sẵn sàng     | Lab 301 - Bàn thực hàn...
+  13 | EQ-013     | Tải điện tử lập trình DC Itech IT8512+ (15... | Sẵn sàng     | Bàn Kỹ thuật & Hiệu ch...
+  14 | EQ-014     | Cầu đo LCR độ chính xác cao Tonghui TH2822D   | Sẵn sàng     | Lab 301 - Tủ thiết bị ...
+  15 | EQ-015     | Kit phát triển ARM Cortex-M4 STM32F407G-DISC1 | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  16 | EQ-016     | Kit phát triển ARM Cortex-M7 NUCLEO-H743ZI2   | Đang mượn    | Lab 302 - Tủ linh kiện...
+  17 | EQ-017     | Máy tính nhúng Raspberry Pi 5 8GB RAM (kèm... | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  18 | EQ-018     | Kit máy tính AI nhúng NVIDIA Jetson Nano D... | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  19 | EQ-019     | Kit phát triển FPGA Digilent Basys 3 Artix-7  | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  20 | EQ-020     | Module định tuyến vô tuyến LoRaWAN Gateway... | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  21 | EQ-021     | Bộ thu phát sóng vô tuyến định nghĩa bằng ... | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  22 | EQ-022     | Kit thực hành IoT ESP32-S3 AI Cam & Cảm bi... | Sẵn sàng     | Lab 302 - Tủ linh kiện...
+  23 | EQ-023     | Xe robot tự hành điều hướng SLAM TurtleBot... | Sẵn sàng     | Lab 405 - Phòng nghiên...
+  24 | EQ-024     | Cánh tay robot 6 bậc tự do xArm 6 DoF Robo... | Sẵn sàng     | Lab 405 - Phòng nghiên...
+  25 | EQ-025     | Thiết bị đo kiểm an toàn điện cách ly và n... | Sẵn sàng     | Kho Lưu trữ Tổng (Stor...
+  26 | EQ-990     | Laptop Thinkpad P1 gen3                       | Sẵn sàng     | Chưa phân                
+  31 | G3-750037680 | G3 maintenance device                         | Sẵn sàng     | Chưa phân                
+  32 | G3-750037680-STATS | G3 statistics device                          | Sẵn sàng     | Chưa phân                
+ 103 | EQ-090     | Module quang Huawei Gpon                      | Sẵn sàng     | Chưa phân                
+-------------------------------------------------------------------------------------
+
+IV. DANH SÁCH THIẾT BỊ ĐANG TRONG PHIÊN MƯỢN (ACTIVE LOANS)
+  * Thiết bị      : Kit phát triển ARM Cortex-M7 NUCLEO-H743ZI2 (Mã: EQ-016)
+    Người mượn    : Trần Bình An (K23A)
+    Mục đích mượn : Thực hành nạp firmware RTOS điều khiển động cơ
+    Thời gian     : Từ 2026-09-22 09:00:00 Đến 2026-09-29 17:00:00
+    Trạng thái    : ĐANG MƯỢN (Đã ký biên bản bàn giao thiết bị)
+-------------------------------------------------------------------------------------
+
+V. DANH SÁCH NHÂN SỰ VÀ TRÁCH NHIỆM QUẢN TRỊ
+HỌ VÀ TÊN                 | TÀI KHOẢN    | VAI TRÒ (ROLE)  | EMAIL                    
+-------------------------------------------------------------------------------------
+Trần Minh Anh             | admin        | Quản trị viên   | admin@lab.local          
+Nguyễn Văn Thắng          | thang.nv     | Quản lý Lab     | thang.nv@lab.local       
+Vũ Thị Thu                | manager      | Quản lý Lab     | manager@lab.local        
+Trần Đình Trọng (KT Trưởng) | technician   | Kỹ thuật viên   | tech@lab.local           
+Lê Hoàng Việt (KT Viên)   | viet.lh      | Kỹ thuật viên   | viet.lh@lab.local        
+Sinh viên Bount (K23A)    | user         | Người dùng      | user@lab.local           
+Trần Bình An (K23A)       | an.tb        | Người dùng      | an.tb@lab.local          
+Vũ Thu Hà (NCV Lab Vi mạch) | ha.vt        | Người dùng      | ha.vt@lab.local          
+Đặng Quang Minh (K23A)    | minh.dq      | Người dùng      | minh.dq@lab.local        
+Lê Thu Hằng               | minhanh      | Người dùng      | minhanh@local.lab        
+Lê Minh Huệ               | leminhhue    | Người dùng      | lehue@local.lab          
+-------------------------------------------------------------------------------------
+
+VI. ĐÁNH GIÁ VẬN HÀNH & KIẾN NGHỊ AN TOÀN PHÒNG THÍ NGHIỆM
+  1. Đánh giá chung: Hệ thống phòng lab đang hoạt động ổn định, 96.6% thiết bị ở
+     trạng thái sẵn sàng phục vụ giảng dạy, nghiên cứu khoa học và đồ án tốt nghiệp.
+  2. Công tác an toàn (Safety First): Mọi người dùng thực hành bắt buộc phải tuân
+     thủ quy trình SOP an toàn điện, đeo vòng chống tĩnh điện ESD khi thao tác với
+     các mạch vi điều khiển (STM32, Jetson Nano, Basys 3 FPGA).
+  3. Kiến nghị thu hồi: Đội ngũ Kỹ thuật viên và Quản lý theo dõi hạn mượn của
+     thiết bị để đảm bảo tỷ lệ hoàn kho đúng hạn 100%.
+=====================================================================================
+                    XÁC NHẬN CỦA BAN QUẢN LÝ PHÒNG THÍ NGHIỆM
+                    (Ký tên, đóng dấu và lưu trữ hồ sơ thiết bị)
+=====================================================================================

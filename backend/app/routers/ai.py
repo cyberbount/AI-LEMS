@@ -1,7 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+import asyncio
 import logging
-
 from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException
+import httpx
 
 from app.deps import Db, current_user
 from app.models import User
@@ -16,6 +18,10 @@ logger = logging.getLogger(__name__)
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest, db: Db, user: Annotated[User, Depends(current_user)]) -> ChatResponse:
+    # Kiểm tra tính hợp lệ của mode
+    if request.mode not in MODE_ALLOWED_ROLES:
+        raise HTTPException(status_code=400, detail=f"Mode '{request.mode}' không hợp lệ")
+
     # RBAC tri thức: mode bị giới hạn theo vai trò (summary = quản lý, inspection_alert = kỹ thuật/cán bộ)
     allowed = MODE_ALLOWED_ROLES.get(request.mode, set())
     if user.role not in allowed:
@@ -35,8 +41,14 @@ async def chat(request: ChatRequest, db: Db, user: Annotated[User, Depends(curre
         result = await service.chat(request.message, request.history, request.mode, db, user_role=user.role)
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from None
-    except Exception:
-        logger.exception("AI provider request failed")
+    except (httpx.TimeoutException, TimeoutError, asyncio.TimeoutError):
+        logger.warning("AI provider request timed out")
+        raise HTTPException(status_code=504, detail="AI provider request timed out") from None
+    except (httpx.ConnectError, ConnectionRefusedError, httpx.NetworkError):
+        logger.exception("AI provider connection failed")
+        raise HTTPException(status_code=502, detail="AI provider is unavailable") from None
+    except Exception as exc:
+        logger.exception("AI provider request failed: %s", exc)
         raise HTTPException(status_code=502, detail="AI provider is unavailable") from None
     return ChatResponse(
         answer=result.answer,

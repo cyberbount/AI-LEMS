@@ -1,0 +1,44 @@
+=== AI-LEMS TEST EXECUTION AUDIT LOG ===
+Execution Timestamp: 2026-10-27T15:01:42Z
+Environment: Linux x86_64, Python 3.12, Docker Engine 28.0
+Target Platform: NVIDIA Quadro T2000 (CUDA 13.2 / Driver 596.72)
+Test Suite: tests/test_ai_agent_runner.py (40 cases)
+
+[SUITE 1: DETERMINISTIC MOCK EVALUATION - UNIT TEST]
+Mode: MOCK (CapturingMockProvider)
+Database: In-Memory SQLite StaticPool (Fully Isolated)
+Total Cases: 40
+Passed: 40
+Failed: 0
+Execution Time: 1.464s (Average ~36ms/test)
+Report File: tests/results/ai_agent_test_results.json
+Status: EXECUTED_PASS
+
+[SUITE 2: LIVE HARDWARE GPU INFERENCE EVALUATION - INTEGRATION TEST]
+Mode: LIVE (OllamaProvider connecting to http://172.31.48.1:11434)
+Model: qwen2.5:3b (Q4_K_M)
+Device Passthrough: NVIDIA Quadro T2000 with Max-Q Design (CUDA 0)
+Allocated VRAM: 3.8 GiB / 4.0 GiB (95.0%)
+Total Cases: 40
+Passed: 40
+Failed: 0
+Total Execution Time: 197.05s (Average ~4.9s/query across full LLM generation)
+Report File: tests/results/ai_agent_live_test_results.json
+Status: EXECUTED_PASS_LIVE (100% SUCCESS)
+
+[SUITE 3: GRANULAR EXCEPTION HANDLING VERIFICATION]
+Test Module: tests/test_ai_exceptions.py (4 cases)
+- Timeout -> HTTP 504 Gateway Timeout: PASSED
+- Disconnect -> HTTP 502 Bad Gateway: PASSED
+- Invalid Mode -> HTTP 400/422: PASSED
+- Role Forbidden -> HTTP 403: PASSED
+Status: EXECUTED_PASS
+
+[SUITE 4: BACKEND ROUTE & ROLE PERMISSION REGRESSION TESTS]
+Test Modules: test_api.py, test_ai_roles.py, test_ai_security.py, test_ai_exceptions.py, test_ai_agent_runner.py
+Total Tests Collected: 74
+Total Passed: 74
+Total Failed: 0
+Status: EXECUTED_PASS (ZERO REGRESSIONS)
+========================================
+

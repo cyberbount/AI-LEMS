@@ -17,6 +17,7 @@ class OllamaProvider:
         self.num_predict = settings.ollama_num_predict
 
     async def chat(self, messages: Sequence[ChatMessage]) -> str:
+        self.last_messages = list(messages)
         payload = {
             "model": self.model,
             "messages": [message.model_dump() for message in messages],

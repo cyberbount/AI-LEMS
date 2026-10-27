@@ -58,9 +58,10 @@ if grep -q "3307" "$PROJECT_DIR/.env" 2>/dev/null || grep -q "mysql+pymysql" "$P
             else
                 docker compose -f "$PROJECT_DIR/docker-compose.yml" up -d mysql >/dev/null 2>&1 || true
             fi
-            for i in $(seq 1 15); do
-                if ss -tlnp 2>/dev/null | grep -q ':3307 '; then
-                    log "MySQL container da san sang tren port 3307"
+            for i in $(seq 1 30); do
+                # Kiểm tra MySQL thực sự nhận kết nối và xác thực thành công (chứ không chỉ mở port)
+                if docker exec lab_mysql mysqladmin ping -h localhost -u root -proot_pass >/dev/null 2>&1; then
+                    log "MySQL container da san sang va phan hoi ping"
                     break
                 fi
                 sleep 1

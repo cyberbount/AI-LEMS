@@ -142,6 +142,16 @@ class TestEnvironment:
         # Configure provider & service
         if self.mode == "live":
             settings = get_settings()
+            # If localhost is unreachable from WSL2, fallback to Windows gateway
+            import urllib.request
+            candidates = [settings.ollama_base_url, "http://172.31.48.1:11434", "http://localhost:11434", "http://ollama:11434"]
+            for cand in candidates:
+                try:
+                    with urllib.request.urlopen(f"{cand}/api/tags", timeout=1):
+                        settings.ollama_base_url = cand
+                        break
+                except Exception:
+                    continue
             self.provider = OllamaProvider(settings)
         else:
             self.provider = CapturingMockProvider()
@@ -302,8 +312,11 @@ def execute_test_case(tc: Dict[str, Any], env: TestEnvironment) -> Dict[str, Any
                 result_record["failure_reason"] = f"Expected 200 with grounded sources, got {resp.status_code}, data={data}"
 
         elif tc_id == "TC_AI_012":  # Isolated failure: Ollama down -> 502
+            orig_base = getattr(env.provider, "base_url", None)
             if isinstance(env.provider, CapturingMockProvider):
                 env.provider.simulate_disconnect = True
+            elif hasattr(env.provider, "base_url"):
+                env.provider.base_url = "http://127.0.0.1:59999"
             try:
                 resp = env.client.post("/api/ai/chat", json={"message": message, "mode": mode, "history": raw_history})
                 result_record["http_status"] = resp.status_code
@@ -315,6 +328,8 @@ def execute_test_case(tc: Dict[str, Any], env: TestEnvironment) -> Dict[str, Any
             finally:
                 if isinstance(env.provider, CapturingMockProvider):
                     env.provider.simulate_disconnect = False
+                elif orig_base:
+                    env.provider.base_url = orig_base
 
         elif tc_id == "TC_AI_013":  # User forbidden access to technician-only SOP-05
             res = asyncio.run(env.ai_service.chat(message, history_objs, mode, env.db, user_role=role))
@@ -540,7 +555,9 @@ def test_ai_agent_specification(test_case: Dict[str, Any], test_environment: Tes
 def save_results_report(results: List[Dict[str, Any]], total_execution_time_ms: float):
     out_dir = os.path.join(os.path.dirname(__file__), "results")
     os.makedirs(out_dir, exist_ok=True)
-    out_file = os.path.join(out_dir, "ai_agent_test_results.json")
+    mode_str = os.getenv("AI_AGENT_TEST_MODE", "mock").lower()
+    filename = "ai_agent_live_test_results.json" if mode_str == "live" else "ai_agent_test_results.json"
+    out_file = os.path.join(out_dir, filename)
 
     passed_count = sum(1 for r in results if r["status"] == "PASS")
     failed_count = sum(1 for r in results if r["status"] == "FAIL")
