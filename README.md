@@ -400,5 +400,5 @@ Tất cả các tài liệu thiết kế, phân tích và báo cáo quy trình p
 
 ## 📜 12. Giấy phép & Tác giả (License & Credits)
 
-- **Đơn vị thực hiện:** Nhóm nghiên cứu Đề tài 23 — Lớp K23A.
+- **Đơn vị thực hiện:** cyberbount
 - **Giấy phép:** Bản quyền phần mềm được phát hành theo tiêu chuẩn [MIT License](LICENSE).
